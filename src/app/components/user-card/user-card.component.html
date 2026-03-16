@@ -1,4 +1,22 @@
-<article class="card p-2">
-    <img [src]="user()?.image">
-    <p class="text-center mt-2">{{user()?.first_name}} {{user()?.last_name}}</p>
+<article class="card p-3 text-center" style="width: 18rem;">
+  <img [src]="user()?.image" class="card-img-top rounded-circle mx-auto mt-2" alt="{{user()?.first_name}}">
+  
+  <p class="fw-bold mt-2 mb-3">{{user()?.first_name}} {{user()?.last_name}}</p>
+  
+  <div class="d-flex justify-content-around">
+    <button class="btn action-btn">
+      <i class="bi bi-search"></i>
+      <span>Ver detalle</span>
+    </button>
+
+    <button class="btn action-btn">
+      <i class="bi bi-arrow-repeat"></i>
+      <span>Actualizar</span>
+    </button>
+
+    <button class="btn action-btn">
+      <i class="bi bi-trash"></i>
+      <span>Eliminar</span>
+    </button>
+  </div>
 </article>

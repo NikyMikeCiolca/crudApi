@@ -1,0 +1,30 @@
+img {
+    width: 100px; 
+    height: 100px; 
+    object-fit: cover;
+}
+
+.action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  justify-content: center; 
+  text-decoration: none;
+  color: inherit;
+  background: transparent;
+  border: none;
+  padding: 0.5rem 0.25rem;
+  flex: 1; 
+}
+
+.action-btn i {
+  font-size: 1.5rem; 
+  margin-bottom: 0.25rem; 
+  display: block; 
+}
+
+.action-btn span {
+  font-size: 0.875rem;
+  text-align: center;
+  display: block;
+}
