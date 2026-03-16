@@ -1,1 +1,8 @@
-<p>user-list works!</p>
+<section class="container row g-5">
+    <h2>Usuarios</h2>
+    @for(user of users(); track user.id) {
+        <article class="col-12 col-md-6 col-lg-4 col-xl-3">
+            <app-user-card [user]="user"></app-user-card>
+        </article>
+    }
+</section>

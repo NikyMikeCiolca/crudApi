@@ -1,1 +1,4 @@
-<p>user-card works!</p>
+<article class="card p-2">
+    <img [src]="user()?.image">
+    <p class="text-center mt-2">{{user()?.first_name}} {{user()?.last_name}}</p>
+</article>

@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { IUser } from '../../interfaces/iuser.interface';
 
 @Component({
   selector: 'app-user-card',
@@ -7,5 +8,5 @@ import { Component } from '@angular/core';
   styleUrl: './user-card.component.css',
 })
 export class UserCardComponent {
-
+  user = input<IUser>();
 }
