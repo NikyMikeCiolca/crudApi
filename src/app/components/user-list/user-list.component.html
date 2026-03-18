@@ -1,8 +1,8 @@
 <section class="container row g-5">
     <h2>Usuarios</h2>
-    @for(user of users(); track user.id) {
+    @for(user of users(); track user._id) {
         <article class="col-12 col-md-6 col-lg-4 col-xl-3">
-            <app-user-card [user]="user"></app-user-card>
+            <app-user-card [user]="user" (userDeleted)="onUserDeleted($event)"></app-user-card>
         </article>
     }
 </section>
