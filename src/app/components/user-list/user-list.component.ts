@@ -11,7 +11,6 @@ import { UserCardComponent } from '../user-card/user-card.component';
 })
 export class UserListComponent {
   private usersService = inject(UsersService);
-
   users = signal<IUser[]>([]);
 
   async ngOnInit() {
@@ -21,5 +20,9 @@ export class UserListComponent {
     } catch (error) {
       console.error('Error cargando usuarios', error);
     }
+  }
+
+  onUserDeleted(id: string) {
+    this.users.update(users => users.filter(u => u._id !== id));
   }
 }

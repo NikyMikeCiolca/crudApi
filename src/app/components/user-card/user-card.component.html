@@ -4,17 +4,17 @@
   <p class="fw-bold mt-2 mb-3">{{user()?.first_name}} {{user()?.last_name}}</p>
   
   <div class="d-flex justify-content-around">
-    <button class="btn action-btn">
+    <button class="btn action-btn" [routerLink]="['/user', user()?._id]">
       <i class="bi bi-search"></i>
       <span>Ver detalle</span>
     </button>
 
-    <button class="btn action-btn">
+    <button class="btn action-btn" [routerLink]="['/updateuser', user()?._id]">
       <i class="bi bi-arrow-repeat"></i>
       <span>Actualizar</span>
     </button>
 
-    <button class="btn action-btn">
+    <button class="btn action-btn" (click)="onDelete()">
       <i class="bi bi-trash"></i>
       <span>Eliminar</span>
     </button>
