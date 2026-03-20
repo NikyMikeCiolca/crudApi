@@ -2,14 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { IUser } from '../interfaces/iuser.interface';
 import { lastValueFrom } from 'rxjs';
-
-type IUserResponse = {
-  page: number;
-  per_page: number;
-  total: number;
-  total_pages: number;
-  results: IUser[];
-}
+import { IUserResponse } from '../interfaces/iuser-response.interface';
 
 @Injectable({
   providedIn: 'root',
@@ -18,11 +11,10 @@ export class UsersService {
   private httpClient = inject(HttpClient);
   private baseUrl = 'https://peticiones.online/api/users';
 
-  async getAll(): Promise<IUser[]> {
-
-    const response = await lastValueFrom(this.httpClient.get<IUserResponse>(this.baseUrl));
-
-    return response.results;
+  async getAll(page: number = 1): Promise<IUserResponse> {
+    return lastValueFrom(
+      this.httpClient.get<IUserResponse>(`${this.baseUrl}?page=${page}`)
+    );
   }
 
   async getById(id: string): Promise<IUser> {
@@ -33,9 +25,9 @@ export class UsersService {
     return response;
   }
 
-  async delete(id: string): Promise<void> {
-    return lastValueFrom(this.httpClient.delete<void>(`${this.baseUrl}/${id}`));
-  }
+  async delete(id: string): Promise<IUser> {
+  return lastValueFrom(this.httpClient.delete<IUser>(`${this.baseUrl}/${id}`));
+}
 
   async create(user: Omit<IUser, '_id'>): Promise<IUser> {
     return lastValueFrom(this.httpClient.post<IUser>(this.baseUrl, user));

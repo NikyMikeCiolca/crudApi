@@ -38,7 +38,6 @@ export class UserDetailComponent {
       toast.success('Usuario eliminado correctamente');
       this.router.navigate(['/home']);
     } catch (error) {
-      console.error('Error eliminando usuario', error);
       toast.error('Error al eliminar el usuario');
     }
   }
