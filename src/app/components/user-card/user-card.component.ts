@@ -2,6 +2,7 @@ import { Component, inject, input, output } from '@angular/core';
 import { IUser } from '../../interfaces/iuser.interface';
 import { RouterLink } from "@angular/router";
 import { UsersService } from '../../services/users.service';
+import { toast } from 'ngx-sonner';
 
 @Component({
   selector: 'app-user-card',
@@ -24,8 +25,7 @@ export class UserCardComponent {
       await this.usersService.delete(this.user()!._id);
       this.userDeleted.emit(this.user()!._id);
     } catch(error) {
-      console.error('Error al eliminar usuario', error);
-      alert('Error al eliminar usuario');
+      toast.error('Error al eliminar usuario');
     }
 
   }

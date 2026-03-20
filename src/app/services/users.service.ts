@@ -25,9 +25,9 @@ export class UsersService {
     return response;
   }
 
-  async delete(id: string): Promise<void> {
-    return lastValueFrom(this.httpClient.delete<void>(`${this.baseUrl}/${id}`));
-  }
+  async delete(id: string): Promise<IUser> {
+  return lastValueFrom(this.httpClient.delete<IUser>(`${this.baseUrl}/${id}`));
+}
 
   async create(user: Omit<IUser, '_id'>): Promise<IUser> {
     return lastValueFrom(this.httpClient.post<IUser>(this.baseUrl, user));

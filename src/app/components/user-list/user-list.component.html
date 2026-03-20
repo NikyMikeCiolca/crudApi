@@ -1,8 +1,22 @@
 <section class="container row g-5">
     <h2>Usuarios</h2>
+
+    <div class="d-flex justify-content-center align-items-center gap-3 mt-4">
+        <button class="btn btn-outline-primary" [disabled]="currentPage() === 1" (click)="loadPage(currentPage() - 1)">
+            Anterior
+        </button>
+
+        <span>Página {{currentPage()}} de {{totalPages()}}</span>
+
+        <button class="btn btn-outline-primary" [disabled]="currentPage() === totalPages()"
+            (click)="loadPage(currentPage() + 1)">
+            Siguiente
+        </button>
+    </div>
+
     @for(user of users(); track user._id) {
-        <article class="col-12 col-md-6 col-lg-4 col-xl-3">
-            <app-user-card [user]="user" (userDeleted)="onUserDeleted($event)"></app-user-card>
-        </article>
+    <article class="col-12 col-md-6 col-lg-4 col-xl-3">
+        <app-user-card [user]="user" (userDeleted)="onUserDeleted($event)"></app-user-card>
+    </article>
     }
 </section>

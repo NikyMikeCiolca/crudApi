@@ -6,5 +6,4 @@ export interface IUserResponse {
     total: number;
     total_pages: number;
     results: IUser[];
-
 }
