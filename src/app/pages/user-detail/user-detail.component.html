@@ -1,0 +1,25 @@
+<section class="container mt-4">
+  @if (user()) {
+    <div class="row">
+
+      <div class="col-md-4 text-center">
+        <img [src]="user()!.image" class="img-fluid rounded shadow" alt="imagen de usuario">
+      </div>
+
+      <div class="col-md-8">
+        <h2>{{user()!.first_name}} {{user()!.last_name}}</h2>
+        <p><strong>Email: </strong> {{user()!.email}}</p>
+        <p><strong>Nombre de usuario: </strong> {{user()!.username}}</p>
+
+        <div class="mt-4 d-flex gap-2">
+          <button class="btn btn-danger" (click)="onDelete()">Eliminar</button>
+          <a class="btn btn-warning" [routerLink]="['/updateuser', user()!._id]">Actualizar</a>
+          <a class="btn btn-secondary" routerLink="/home">Volver</a>
+        </div>
+      </div>
+
+    </div>
+  } @else {
+    <p>Cargando usuario...</p>
+  }
+</section>

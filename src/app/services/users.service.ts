@@ -1,0 +1,40 @@
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { IUser } from '../interfaces/iuser.interface';
+import { lastValueFrom } from 'rxjs';
+import { IUserResponse } from '../interfaces/iuser-response.interface';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class UsersService {
+  private httpClient = inject(HttpClient);
+  private baseUrl = 'https://peticiones.online/api/users';
+
+  async getAll(page: number = 1): Promise<IUserResponse> {
+    return lastValueFrom(
+      this.httpClient.get<IUserResponse>(`${this.baseUrl}?page=${page}`)
+    );
+  }
+
+  async getById(id: string): Promise<IUser> {
+    const response = await lastValueFrom(
+      this.httpClient.get<IUser>(`${this.baseUrl}/${id}`)
+    );
+    console.log('respuesta API:', response);
+    return response;
+  }
+
+  async delete(id: string): Promise<IUser> {
+  return lastValueFrom(this.httpClient.delete<IUser>(`${this.baseUrl}/${id}`));
+}
+
+  async create(user: Omit<IUser, '_id'>): Promise<IUser> {
+    return lastValueFrom(this.httpClient.post<IUser>(this.baseUrl, user));
+  }
+
+  async update(id: string, user: Partial<IUser>): Promise<IUser> {
+    return lastValueFrom(this.httpClient.put<IUser>(`${this.baseUrl}/${id}`, user));
+  }
+
+}
