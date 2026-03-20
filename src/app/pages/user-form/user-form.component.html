@@ -1,0 +1,64 @@
+<div class="container mt-5">
+    <h2 class="mb-4">{{title}} usuario</h2>
+
+    <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+
+        <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input type="text" class="form-control" placeholder="Ingrese nombre" formControlName="first_name">
+            @if (userForm.controls['first_name'].invalid && userForm.controls['first_name'].touched) {
+            <div class="text-danger small">El nombre es obligatorio</div>
+            }
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Apellidos</label>
+            <input type="text" class="form-control" placeholder="Ingrese apellidos" formControlName="last_name">
+            @if (userForm.controls['last_name'].invalid && userForm.controls['last_name'].touched) {
+            <div class="text-danger small">Los apellidos son obligatorios</div>
+            }
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Nombre de usuario</label>
+            <input type="text" class="form-control" placeholder="Ingrese nombre de usuario" formControlName="username">
+            @if (userForm.controls['username'].invalid && userForm.controls['username'].touched) {
+            <div class="text-danger small">El nombre de usuario es obligatorio</div>
+            }
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" placeholder="Ingrese email" formControlName="email">
+            @if (userForm.controls['email'].invalid && userForm.controls['email'].touched) {
+            <div class="text-danger small">Introduce un email válido</div>
+            }
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">URL de imagen</label>
+            <input type="text" class="form-control" placeholder="Ingrese URL de imagen" formControlName="image">
+            @if (userForm.controls['image'].touched) {
+            @if (userForm.controls['image'].hasError('required')) {
+            <div class="text-danger small">La URL de imagen es obligatoria</div>
+            } @else if (userForm.controls['image'].hasError('pattern')) {
+            <div class="text-danger small">Introduce una URL válida de imagen (jpg, jpeg, png, gif, webp)</div>
+            }
+            }
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Contraseña</label>
+            <input type="password" class="form-control" placeholder="Ingrese contraseña" formControlName="password">
+            @if (userForm.controls['password'].invalid && userForm.controls['password'].touched) {
+            <div class="text-danger small">La contraseña es obligatoria</div>
+            }
+        </div>
+
+        <div class="d-flex gap-2">
+            <input type="submit" class="btn btn-primary" [value]="title" [disabled]="userForm.invalid">
+            <a class="btn btn-secondary" routerLink="/home">Cancelar</a>
+        </div>
+
+    </form>
+</div>

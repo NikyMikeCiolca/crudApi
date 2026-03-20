@@ -1,7 +1,8 @@
-import { Component, inject, input, OnInit, signal } from '@angular/core';
+import { Component, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { UsersService } from '../../services/users.service';
 import { IUser } from '../../interfaces/iuser.interface';
+import { toast } from 'ngx-sonner';
 
 @Component({
   selector: 'app-user-detail',
@@ -9,7 +10,7 @@ import { IUser } from '../../interfaces/iuser.interface';
   templateUrl: './user-detail.component.html',
   styleUrl: './user-detail.component.css',
 })
-export class UserDetailComponent implements OnInit {
+export class UserDetailComponent {
   id = input.required<string>();
 
   private usersService = inject(UsersService);
@@ -34,11 +35,11 @@ export class UserDetailComponent implements OnInit {
 
     try {
       await this.usersService.delete(this.id());
-      alert('Usuario eliminado correctamente');
+      toast.success('Usuario eliminado correctamente');
       this.router.navigate(['/home']);
     } catch (error) {
       console.error('Error eliminando usuario', error);
-      alert('Error al eliminar el usuario');
+      toast.error('Error al eliminar el usuario');
     }
   }
 }

@@ -4,11 +4,11 @@ import { IUser } from '../interfaces/iuser.interface';
 import { lastValueFrom } from 'rxjs';
 
 type IUserResponse = {
+  page: number;
+  per_page: number;
+  total: number;
+  total_pages: number;
   results: IUser[];
-}
-
-type IUserSingleResponse = {
-  result: IUser;
 }
 
 @Injectable({
@@ -20,9 +20,7 @@ export class UsersService {
 
   async getAll(): Promise<IUser[]> {
 
-    const response = await lastValueFrom(
-      this.httpClient.get<IUserResponse>(this.baseUrl)
-    );
+    const response = await lastValueFrom(this.httpClient.get<IUserResponse>(this.baseUrl));
 
     return response.results;
   }
@@ -31,11 +29,20 @@ export class UsersService {
     const response = await lastValueFrom(
       this.httpClient.get<IUser>(`${this.baseUrl}/${id}`)
     );
-    console.log('respuesta cruda API:', response);
+    console.log('respuesta API:', response);
     return response;
   }
+
   async delete(id: string): Promise<void> {
     return lastValueFrom(this.httpClient.delete<void>(`${this.baseUrl}/${id}`));
+  }
+
+  async create(user: Omit<IUser, '_id'>): Promise<IUser> {
+    return lastValueFrom(this.httpClient.post<IUser>(this.baseUrl, user));
+  }
+
+  async update(id: string, user: Partial<IUser>): Promise<IUser> {
+    return lastValueFrom(this.httpClient.put<IUser>(`${this.baseUrl}/${id}`, user));
   }
 
 }
